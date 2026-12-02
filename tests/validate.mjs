@@ -27,8 +27,8 @@ test('题库结构完整且每题包含唯一 ID 与 ABCD 四个维度选项', (
   }
 });
 
-test('16 位投资大师数据、四维向量与本地图片一一对应且无冗余图片', () => {
-  assert.equal(data.MASTERS.length, 16);
+test('20 位投资大师数据、四维向量与本地图片一一对应且无冗余图片', () => {
+  assert.equal(data.MASTERS.length, 20);
   const imgFiles = fs.readdirSync(path.join(rootDir, 'image')).sort();
   const referencedImgs = data.MASTERS.map((m) => m.img).sort();
   assert.deepEqual(referencedImgs, imgFiles, 'masters 引用图片必须与 image/ 目录完全一致');
@@ -63,7 +63,7 @@ test('createQuizSession 打乱题序与选项后，计分仍能 100% 精准还�
   assert.equal(res.isComposite, false);
 });
 
-test('所有 16 位投资大师均可被合理的四维作答组合匹配为 Top-1', () => {
+test('所有 20 位投资大师均可被合理的四维作答组合匹配为 Top-1', () => {
   const winnerCounts = new Map(data.MASTERS.map((m) => [m.id, 0]));
 
   for (let a = 0; a <= 25; a++) {
@@ -80,6 +80,12 @@ test('所有 16 位投资大师均可被合理的四维作答组合匹配为 Top
   for (const [id, count] of winnerCounts.entries()) {
     assert.ok(count > 0, `大师 ${id} 从未被任何答题组合匹配为第一名`);
   }
+
+  const pureD = {};
+  for (let id = 1; id <= 25; id++) pureD[id] = 'D';
+  const resD = engine.evaluateResult(pureD, data.QUESTIONS, data.MASTERS, data.TYPE_DATA);
+  assert.equal(resD.dominantKey, 'D');
+  assert.equal(resD.topMatch.master.id, 'simons');
 });
 
 test('绝对平局时能识别为双核复合型，且不硬编码偏向 A', () => {

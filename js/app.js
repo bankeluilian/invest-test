@@ -941,8 +941,23 @@
     }
   };
 
-  // 键盘快捷键与弹窗下拉关闭支持
+  // 键盘快捷键、显式关闭按钮与弹窗下拉关闭支持
   function bindGlobalEvents() {
+    var modalCloseBtn = document.getElementById('modalCloseBtn');
+    if (modalCloseBtn) {
+      modalCloseBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        window.hideMasterModal();
+      });
+    }
+    var posterCloseBtn = document.getElementById('posterCloseBtn');
+    if (posterCloseBtn) {
+      posterCloseBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        window.hidePosterModal();
+      });
+    }
+
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         if (document.getElementById('posterOverlay').classList.contains('show')) {

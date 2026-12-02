@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>金融投资性格测试 · 发现你的投资基因</title>
-  <meta name="description" content="通过 25 道专业投资心理测试题，从价值投资、趋势风控、系统均衡、量化科技四大维度解析你的投资基因，匹配 16 位传奇投资大师风格。">
+  <meta name="description" content="通过 25 道专业投资心理测试题，从价值投资、趋势风控、系统均衡、量化科技四大维度解析你的投资基因，匹配 20 位传奇投资大师风格。">
   <meta name="theme-color" content="#faf8f5">
   <meta property="og:type" content="website">
   <meta property="og:title" content="金融投资性格测试 · Discover Your Investment DNA">
-  <meta property="og:description" content="25 道深度心理测试题 × 4 大投资基因维度 × 16 位传奇投资大师精准匹配。">
+  <meta property="og:description" content="25 道深度心理测试题 × 4 大投资基因维度 × 20 位传奇投资大师精准匹配。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,7 +55,7 @@
             <div class="stat-label">性格维度</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num">16</div>
+            <div class="stat-num">20</div>
             <div class="stat-label">投资大师</div>
           </div>
         </div>
@@ -65,7 +65,7 @@
         <button id="resumeBtn" class="start-btn hidden" type="button" onclick="resumeSavedSession()"></button>
         <button id="startNewBtn" class="start-btn" type="button" onclick="startTest(true)">开始测试</button>
         <div class="start-secondary-row">
-          <button class="start-ghost-btn" type="button" onclick="openMastersFromStart()">浏览 16 位投资大师</button>
+          <button class="start-ghost-btn" type="button" onclick="openMastersFromStart()">浏览 20 位投资大师</button>
           <button id="lastResultBtn" class="start-ghost-btn hidden" type="button" onclick="viewSavedResult()">查看上次结果</button>
         </div>
       </div>
@@ -76,7 +76,7 @@
     <nav id="appNav" class="app-nav hidden" aria-label="主导航">
       <div class="tabs" role="tablist">
         <button class="tab active" id="tabTest" type="button" role="tab" aria-selected="true" onclick="switchTab('test')">性格测评</button>
-        <button class="tab" id="tabMasters" type="button" role="tab" aria-selected="false" onclick="switchTab('masters')">投资大师 (16)</button>
+        <button class="tab" id="tabMasters" type="button" role="tab" aria-selected="false" onclick="switchTab('masters')">投资大师 (20)</button>
       </div>
     </nav>
 
@@ -198,7 +198,7 @@
     <div class="modal-content" id="modalContent" onclick="event.stopPropagation()">
       <div class="modal-top-bar">
         <div class="modal-handle" aria-hidden="true"></div>
-        <button class="modal-close-btn" type="button" aria-label="关闭弹窗" onclick="hideMasterModal()">×</button>
+        <button class="modal-close-btn" id="modalCloseBtn" type="button" aria-label="关闭弹窗">×</button>
       </div>
       <div class="modal-header">
         <div class="modal-avatar" id="modalAvatar"></div>
@@ -222,7 +222,7 @@
     <div class="modal-content" onclick="event.stopPropagation()">
       <div class="modal-top-bar">
         <div class="modal-handle" aria-hidden="true"></div>
-        <button class="modal-close-btn" type="button" aria-label="关闭海报" onclick="hidePosterModal()">×</button>
+        <button class="modal-close-btn" id="posterCloseBtn" type="button" aria-label="关闭海报">×</button>
       </div>
       <div class="poster-preview-wrap">
         <img id="posterPreviewImg" class="poster-preview-img" alt="投资性格测试结果海报">
