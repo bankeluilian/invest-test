@@ -1,0 +1,20 @@
+# Version control & local config
+.git
+.gitignore
+.assetsignore
+.claude
+.DS_Store
+Thumbs.db
+
+# Cloudflare / build / dev files
+.wrangler
+.dev.vars*
+.env*
+node_modules
+wrangler.jsonc
+
+# Documentation & tests (not needed as public web assets)
+README.md
+SPEC.md
+LICENSE
+tests
